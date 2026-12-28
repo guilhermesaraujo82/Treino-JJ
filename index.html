@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Treino JJ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Treino JJ — Força & Hipertrofia</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1b2940;--line:#2b3a52;--txt:#f4f7fb;--muted:#a8b5c8;--accent:#76d3a4;--blue:#83b7ff;--danger:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 14px;background:linear-gradient(135deg,#17263c,#101827);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:19px;margin:4px 0 12px}h3{font-size:16px;margin:0}
+small,.muted{color:var(--muted)}.wrap{max-width:760px;margin:auto;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:12px;padding:12px 14px;font-weight:650;font-size:14px;cursor:pointer}
+button.primary{background:var(--accent);color:#092015;border-color:var(--accent)}button.active{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.num{font-size:27px;font-weight:800;margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row.wraprow{flex-wrap:wrap}
+input,textarea,select{width:100%;background:#0d1727;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font:inherit;margin-top:6px}
+label{font-size:13px;color:var(--muted);display:block;margin-top:10px}
+.exercise{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#101a2a}
+.exercise label{display:flex;align-items:center;gap:10px;margin:0;color:var(--txt);font-size:15px;font-weight:650}
+.exercise input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.exercise .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.progress{height:8px;background:#26364d;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--accent)}
+.timer{font-size:38px;font-weight:800;text-align:center;letter-spacing:2px;margin:10px}
+.pill{border-radius:30px;padding:5px 9px;background:#21364c;color:var(--blue);font-size:12px;font-weight:700}
+.history-item{border-top:1px solid var(--line);padding:12px 0}.hidden{display:none!important}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.notice{background:#253247;border-left:3px solid var(--blue);padding:10px;border-radius:8px;color:#dce8f8;font-size:13px;line-height:1.45}
+.danger{color:var(--danger)}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:600px){.wrap{padding:20px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="row"><div><h1>Treino JJ</h1><small>Força • Hipertrofia • Jiu-jitsu</small></div><span class="pill" id="cycleBadge">Ciclo 1 · 4 semanas</span></div></header>
+<main class="wrap">
+<section id="dashboard">
+ <div class="grid">
+  <div class="stats"><small>Treinos no ciclo</small><div class="num" id="cycleCount">0/12</div><small id="cycleSub">Meta: 12 sessões</small></div>
+  <div class="stats"><small>Total registrado</small><div class="num" id="totalCount">0</div><small>Histórico acumulado</small></div>
+  <div class="stats"><small>Tempo médio</small><div class="num" id="avgTime">—</div><small>Por sessão</small></div>
+  <div class="stats"><small>Próxima sessão</small><div class="num" id="nextWorkout">A</div><small>Sequência A → B → C</small></div>
+ </div>
+ <div class="card"><h2>Visão do ciclo</h2><div class="row"><span class="muted">Progresso das 12 sessões</span><b id="cyclePct">0%</b></div><div class="progress"><span id="cycleBar" style="width:0%"></span></div><div class="row"><small id="aCount">A: 0/4</small><small id="bCount">B: 0/4</small><small id="cCount">C: 0/4</small></div></div>
+ <div class="notice">Os dados ficam salvos neste aparelho/navegador. Use <b>Exportar backup</b> regularmente para guardar uma cópia fora do celular. Não apague os dados do Safari sem antes exportar.</div>
+</section>
+<nav class="tabs">
+ <button class="active" data-tab="train">Treinar</button><button data-tab="report">Relatório</button><button data-tab="history">Histórico</button>
+</nav>
+<section id="train">
+ <div class="row wraprow"><h2>Registrar treino</h2><span class="pill" id="workoutProgress">0/6 exercícios</span></div>
+ <div class="tabs">
+  <button class="active" data-workout="A">Treino A</button><button data-workout="B">Treino B</button><button data-workout="C">Treino C</button>
+ </div>
+ <div class="card">
+  <div class="row"><h3 id="workoutTitle">Treino A — Empurrar</h3><span class="pill" id="workoutFocus">Peitoral / ombros</span></div>
+  <label>Data da sessão<input type="date" id="sessionDate"></label>
+  <div id="exerciseList"></div>
+  <label>Observações<textarea id="sessionNotes" rows="2" placeholder="Disposição, dores, técnica, observações..."></textarea></label>
+ </div>
+ <div class="card">
+  <h3>Cronômetro da sessão</h3><div class="timer" id="timerDisplay">00:00:00</div>
+  <div class="actions"><button class="primary" id="timerStart">Iniciar</button><button id="timerPause">Pausar</button><button id="timerReset">Zerar</button><button id="timerApply">Usar tempo no registro</button></div>
+  <label>Tempo registrado (pode editar)<input id="durationInput" placeholder="00:55:00"></label>
+ </div>
+ <button class="primary" style="width:100%;padding:16px" id="finishWorkout">Concluir e salvar sessão</button>
+ <p class="muted" style="font-size:12px">A sessão é salva no histórico somente ao tocar em “Concluir e salvar sessão”. Para fechar o ciclo, registre 4 sessões A, 4 B e 4 C.</p>
+</section>
+<section id="report" class="hidden">
+ <h2>Relatório de evolução</h2>
+ <div class="card"><div class="row"><b>Ciclo atual</b><span class="pill" id="reportCycle">Ciclo 1</span></div><p class="muted" id="reportStatus">Ainda não há sessões suficientes para análise completa.</p><div class="grid"><div><small>Tempo médio</small><div class="num" id="reportAvg">—</div></div><div><small>Sessões</small><div class="num" id="reportSessions">0/12</div></div></div></div>
+ <div class="card"><h3>Evolução de cargas</h3><p class="muted">Comparação da primeira com a última carga registrada para cada exercício, considerando o mesmo ciclo e treino.</p><div id="loadReport"></div></div>
+ <div class="card"><h3>Resumo por treino</h3><div id="workoutReport"></div></div>
+ <div class="card"><h3>Revisão ao completar 12 sessões</h3><p class="muted">Use os dados de carga, duração e observações para decidir ajustes de volume, intensidade e variações do próximo bloco de 4 semanas.</p><button id="newCycle">Iniciar novo ciclo (após revisar)</button></div>
+</section>
+<section id="history" class="hidden">
+ <div class="row wraprow"><h2>Histórico</h2><span class="pill" id="historyCount">0 registros</span></div>
+ <div id="historyList"></div>
+ <div class="card"><h3>Backup e restauração</h3><p class="muted">Exporte um arquivo JSON para guardar seus registros. Para recuperar em outro celular, importe esse arquivo.</p><div class="actions"><button class="primary" id="exportBtn">Exportar backup</button><button id="importBtn">Importar backup</button></div><input type="file" id="importFile" accept="application/json" class="hidden"></div>
+</section>
+<footer>Treino JJ · seus dados permanecem no seu dispositivo</footer>
+</main>
+<script>
+const KEY='treinoJJ.v1';
+const plans={
+ A:{title:'Treino A — Empurrar',focus:'Peitoral • ombros • tríceps • core',items:[['Supino reto com barra','4 × 8–10'],['Supino inclinado com halteres','3 × 10–12'],['Desenvolvimento militar','4 × 8–10'],['Paralelas','3 × 12–15'],['Tríceps testa','3 × 12–15'],['Abdominal com peso','3 × 15–20']]},
+ B:{title:'Treino B — Puxar',focus:'Costas • bíceps • core',items:[['Levantamento terra','4 × 5–6'],['Barra fixa','4 × 8–10'],['Remada curvada','4 × 10–12'],['Face pull','3 × 12–15'],['Rosca direta','3 × 10–12'],['Prancha frontal','3 × 30–60 s']]},
+ C:{title:'Treino C — Pernas',focus:'Quadríceps • posteriores • glúteos • core',items:[['Agachamento livre','4 × 6–8'],['Avanço com halteres','3 × 12–15 por perna'],['Leg press','4 × 10–12'],['Terra romeno','3 × 10–12'],['Panturrilha no Smith','3 × 15–20'],['Russian twist','3 × 20']]}
+};
+let data={version:1,cycle:1,records:[]};
+let current='A',elapsed=0,tick=null,running=false;
+const $=id=>document.getElementById(id);
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(x&&Array.isArray(x.records)){data=x}}}catch(e){alert('Não foi possível ler os dados salvos. Importe um backup se tiver.')} }
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function dateToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function cycleRecords(){return data.records.filter(r=>r.cycle===data.cycle)}
+function fmt(sec){sec=Math.max(0,Math.floor(sec));let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')}
+function parseDuration(v){const p=(v||'').trim().split(':').map(Number);if(p.length===2)return p[0]*60+p[1];if(p.length===3)return p[0]*3600+p[1]*60+p[2];return NaN}
+function avg(arr){return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:0}
+function renderExercises(){
+ const p=plans[current];$('workoutTitle').textContent=p.title;$('workoutFocus').textContent=p.focus;
+ $('exerciseList').innerHTML=p.items.map((it,i)=>`<div class="exercise"><label><input type="checkbox" class="done" data-i="${i}"><span>${it[0]} <small>— ${it[1]}</small></span></label><div class="fields"><div><label>Carga utilizada (kg)<input class="load" data-i="${i}" placeholder="Ex.: 40"></label></div><div><label>Repetições realizadas<input class="reps" data-i="${i}" placeholder="Ex.: 10 / 10 / 8"></label></div></div></div>`).join('');
+ document.querySelectorAll('.done').forEach(x=>x.addEventListener('change',updateProgress));
+}
+function updateProgress(){const n=[...document.querySelectorAll('.done')].filter(x=>x.checked).length;$('workoutProgress').textContent=`${n}/6 exercícios`}
+function renderAll(){
+ const cr=cycleRecords(),n=cr.length,counts=['A','B','C'].map(k=>cr.filter(r=>r.workout===k).length);
+ $('cycleCount').textContent=`${n}/12`;$('totalCount').textContent=data.records.length;
+ const times=cr.map(r=>r.seconds).filter(x=>Number.isFinite(x)&&x>0);const a=avg(times);
+ $('avgTime').textContent=times.length?fmt(a).slice(0,5):'—';
+ $('nextWorkout').textContent=['A','B','C'].find(k=>counts['ABC'.indexOf(k)]<4)||'✓';
+ $('cyclePct').textContent=`${Math.round(n/12*100)}%`;$('cycleBar').style.width=`${Math.min(100,n/12*100)}%`;
+ ['aCount','bCount','cCount'].forEach((id,i)=>$(id).textContent=`${'ABC'[i]}: ${counts[i]}/4`);
+ $('cycleSub').textContent=n>=12?'Meta atingida — revisar e iniciar novo ciclo':'Meta: 12 sessões';
+ $('cycleBadge').textContent=`Ciclo ${data.cycle} · 4 semanas`;
+ renderHistory();renderReport();
+}
+function renderHistory(){
+ $('historyCount').textContent=`${data.records.length} registros`;
+ $('historyList').innerHTML=data.records.slice().reverse().map(r=>`<div class="history-item"><div class="row"><b>Treino ${r.workout}</b><span class="pill">Ciclo ${r.cycle}</span></div><div class="muted">${new Date(r.date+'T12:00:00').toLocaleDateString('pt-BR')} · ${fmt(r.seconds)}</div><small>${r.exercises.map(e=>`${e.name}: ${e.load||'—'} kg${e.reps?' ('+e.reps+')':''}`).join(' · ')}</small>${r.notes?`<p class="muted">${escapeHtml(r.notes)}</p>`:''}</div>`).join('')||'<p class="muted">Nenhum treino salvo ainda.</p>';
+}
+function renderReport(){
+ const cr=cycleRecords(),times=cr.map(r=>r.seconds).filter(x=>x>0),a=avg(times);
+ $('reportCycle').textContent=`Ciclo ${data.cycle}`;$('reportSessions').textContent=`${cr.length}/12`;$('reportAvg').textContent=times.length?fmt(a).slice(0,5):'—';
+ $('reportStatus').textContent=cr.length>=12?'Ciclo completo. Analise a evolução e planeje as variações do próximo mês.':`Faltam ${12-cr.length} sessões para completar o ciclo (4 de cada treino).`;
+ let rows=[];
+ ['A','B','C'].forEach(k=>{plans[k].items.forEach((it,i)=>{const vals=cr.filter(r=>r.workout===k).map(r=>r.exercises[i]).filter(e=>e&&e.load).map(e=>({v:(/^\s*\d+(?:[.,]\d+)?\s*$/.test(String(e.load))?Number(String(e.load).replace(',','.')):NaN),raw:e.load,date:e.date})).filter(e=>Number.isFinite(e.v));if(vals.length){rows.push(`<div class="history-item"><b>${k} · ${it[0]}</b><div class="muted">Primeiro: ${vals[0].raw} kg → último: ${vals[vals.length-1].raw} kg ${vals.length>1?`(${vals.length} registros)`:''}</div></div>`)}})});
+ $('loadReport').innerHTML=rows.join('')||'<p class="muted">Registre as cargas nos exercícios para gerar comparações.</p>';
+ $('workoutReport').innerHTML=['A','B','C'].map(k=>`<div class="row" style="padding:8px 0"><b>Treino ${k}</b><span>${cr.filter(r=>r.workout===k).length}/4 sessões</span></div>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['train','report','history'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))}));
+document.querySelectorAll('[data-workout]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.workout;document.querySelectorAll('[data-workout]').forEach(x=>x.classList.toggle('active',x===b));renderExercises()}));
+$('sessionDate').value=dateToday();renderExercises();
+$('timerStart').onclick=()=>{if(!running){running=true;tick=setInterval(()=>{elapsed++;$('timerDisplay').textContent=fmt(elapsed)},1000)}};
+$('timerPause').onclick=()=>{running=false;clearInterval(tick)};
+$('timerReset').onclick=()=>{running=false;clearInterval(tick);elapsed=0;$('timerDisplay').textContent=fmt(0)};
+$('timerApply').onclick=()=>{$('durationInput').value=fmt(elapsed)};
+$('finishWorkout').onclick=()=>{
+ const checked=[...document.querySelectorAll('.done')].filter(x=>x.checked).length;
+ const seconds=parseDuration($('durationInput').value||fmt(elapsed));
+ if(checked!==6){alert('Marque os 6 exercícios como concluídos antes de salvar.');return}
+ if(!Number.isFinite(seconds)||seconds<=0){alert('Informe uma duração válida, como 00:55:00.');return}
+ const exercises=plans[current].items.map((it,i)=>({name:it[0],load:document.querySelector(`.load[data-i="${i}"]`).value.trim(),reps:document.querySelector(`.reps[data-i="${i}"]`).value.trim()}));
+ data.records.push({id:Date.now(),cycle:data.cycle,workout:current,date:$('sessionDate').value,seconds,exercises,notes:$('sessionNotes').value.trim()});
+ save();document.querySelectorAll('.done,.load,.reps').forEach(x=>{if(x.type==='checkbox')x.checked=false;else x.value=''});$('sessionNotes').value='';$('durationInput').value='';elapsed=0;running=false;clearInterval(tick);$('timerDisplay').textContent=fmt(0);updateProgress();alert('Sessão salva no histórico!');
+};
+$('newCycle').onclick=()=>{if(cycleRecords().length<12){alert('Complete as 12 sessões antes de iniciar outro ciclo.');return}if(confirm('Iniciar novo ciclo de 4 semanas? O histórico anterior será preservado.')){data.cycle++;save();alert('Novo ciclo iniciado. O histórico anterior continua salvo.')}};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`backup-treino-jj-${dateToday()}.json`;a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const x=JSON.parse(await f.text());if(!Array.isArray(x.records))throw Error();if(confirm('Importar substituirá os dados atuais. Deseja continuar?')){data=x;save();alert('Backup restaurado.')}}catch(err){alert('Arquivo de backup inválido.')}e.target.value=''};
+load();
+if(data.records.length===0){
+ data.records=[
+ {id:1,cycle:1,workout:'A',date:'2026-12-11',seconds:2700,exercises:plans.A.items.map(x=>({name:x[0],load:'',reps:''})),notes:'Registro recuperado da ficha anterior. Cargas não informadas.'},
+ {id:2,cycle:1,workout:'B',date:'2026-12-11',seconds:2400,exercises:plans.B.items.map((x,i)=>({name:x[0],load:['15-30','18-14','15-30 (baixa articulada)','15-17.5','20-25','60s'][i],reps:''})),notes:'Registro recuperado da ficha anterior.'}
+ ];save();
+}else renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
