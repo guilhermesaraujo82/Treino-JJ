@@ -1,26 +1,18 @@
-# Treino JJ — aplicativo web instalável
+# Treino JJ — versão 2
 
-## O que está incluído
-- Registro de sessões A/B/C em ciclos de 4 semanas.
-- Meta de 12 sessões por ciclo: 4 A, 4 B e 4 C.
-- Cronômetro, data, carga, repetições e observações.
-- Relatório de duração média e comparação de cargas.
-- Histórico acumulado entre ciclos.
-- Armazenamento local no navegador e exportação/importação de backup JSON.
-- PWA: pode ser instalado na tela inicial do iPhone e funcionar offline depois da primeira abertura.
+## Atualizações
+- Barra de navegação fixa inferior com Treinar, Relatórios e Histórico.
+- Tela inicial para escolher A, B ou C; cada treino abre em uma tela própria.
+- Cronômetro persistente: usa timestamps, então continua contando com o app em segundo plano ou com a tela bloqueada. Pausar, retomar, finalizar e salvar a sessão.
+- Ao salvar, o tempo final é registrado automaticamente.
+- Mantém a mesma chave localStorage `treinoJJ.v1` da versão anterior, preservando o histórico que já está no navegador.
 
-## Como publicar gratuitamente
-O app precisa estar em um endereço HTTPS para ser instalado como app no iPhone. Este pacote contém os arquivos prontos, mas não está hospedado publicamente.
+## Atualizar no GitHub Pages
+1. Descompacte este ZIP.
+2. No repositório do GitHub, substitua os arquivos antigos pelos arquivos desta versão (index.html, sw.js, manifest.webmanifest e ícones).
+3. Faça Commit changes.
+4. Aguarde a publicação.
+5. No iPhone, abra o site no Safari e atualize a página. Se ainda aparecer a versão antiga, feche e reabra o Safari ou remova o atalho antigo e adicione novamente depois de confirmar a atualização.
 
-Uma opção simples:
-1. Crie uma conta no GitHub e um repositório público chamado `treino-jj`.
-2. Envie todos os arquivos desta pasta para a raiz do repositório.
-3. Em Settings > Pages, escolha Deploy from a branch, selecione `main` e `/ (root)`.
-4. Aguarde a publicação. O GitHub fornecerá um endereço HTTPS.
-5. No iPhone, abra esse endereço no Safari > botão Compartilhar > Adicionar à Tela de Início.
-
-## Importante sobre os dados
-Os registros são salvos no armazenamento local do Safari. Eles não sincronizam automaticamente entre aparelhos e podem ser apagados se os dados do site forem removidos. Exporte o backup JSON periodicamente e antes de trocar de aparelho. Para restaurar, use Histórico > Importar backup.
-
-## Histórico inicial
-O aplicativo já inclui os dois registros recuperados da ficha anterior, ambos datados de 11/12/2026: Treino A (45 min) e Treino B (40 min). O Treino C parcialmente marcado não foi considerado concluído.
+## Dados e cronômetro
+O histórico continua salvo localmente no Safari. O cronômetro ativo é salvo separadamente no armazenamento local e calcula o tempo decorrido a partir do relógio do aparelho, portanto não depende de o JavaScript ficar executando enquanto a tela está bloqueada. Exporte backups periodicamente.
